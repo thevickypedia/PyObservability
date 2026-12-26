@@ -94,6 +94,8 @@ Steps to set up the Grafana dashboard:
 - **USERNAME** - Username to authenticate the monitoring page.
 - **PASSWORD** - Password to authenticate the monitoring page.
 - **TIMEOUT** - Timeout (in seconds) for UI authentication. Defaults to 5m.
+- **MAX_SESSIONS** - Maximum number of authenticated sessions allowed to exist. Defaults to 3.
+- **UNAUTHORIZED_TTL** - Number of seconds after which failed attempts are reset. Defaults to 3h.
 - **LEGACY_UI** - Enable legacy UI. Defaults to `False`, displaying a Grafana like dashboard.
 
 **Logging**
@@ -112,6 +114,7 @@ Steps to set up the Grafana dashboard:
 
 **GitHub Runners**
 > GitHub Runners integration can be enabled by setting the following environment variables.
+- **GIT_URL** - GitHub API endpoint. Defaults to `https://api.github.com`
 - **GIT_ORG** - GitHub organization name or username.
 - **GIT_TOKEN** - GitHub token with `read:org` permissions.
 

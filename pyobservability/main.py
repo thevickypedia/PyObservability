@@ -184,6 +184,8 @@ def start(**kwargs) -> None:
             app=PyObservability,
             username=settings.env.username,
             password=settings.env.password,
+            max_sessions=settings.env.max_sessions,
+            failure_ttl=settings.env.unauthorized_ttl,
             session_timeout=settings.env.timeout,
             custom_logger=LOGGER,
             routes=routes,

@@ -223,6 +223,9 @@ class EnvConfig(PydanticEnvConfig):
     username: str | None = Field(None, validation_alias=alias_choices("USERNAME", "MONITOR"))
     password: str | None = Field(None, validation_alias=alias_choices("PASSWORD", "MONITOR"))
     timeout: PositiveInt = Field(300, validation_alias=alias_choices("TIMEOUT", "MONITOR"))
+    max_sessions: PositiveInt = Field(3, validation_alias=alias_choices("MAX_SESSIONS", "MONITOR"))
+    # Number of seconds after which failed attempts need to be cleared from the datastore (defaults to 3h)
+    unauthorized_ttl: PositiveInt = Field(10_800, validation_alias=alias_choices("UNAUTHORIZED_TTL", "MONITOR"))
 
     kuma_url: str | None = Field(None, validation_alias=alias_choices("KUMA_URL", "UPTIME"))
     kuma_username: str | None = Field(None, validation_alias=alias_choices("KUMA_USERNAME", "UPTIME"))
