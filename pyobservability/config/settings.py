@@ -89,49 +89,54 @@ class KumaConfig(BaseModel):
 
     """
 
+    # Mandatory for PyObservability
     id: int
     name: str
-    description: Optional[str]
-    pathName: str
-    childrenIDs: List[int]
     url: str
-    method: str
-    maxretries: int
-    weight: int
     active: bool
-    forceInactive: bool
-    type: str
-    timeout: int
-    interval: int
-    retryInterval: int
-    resendInterval: int
-    invertKeyword: bool
-    expiryNotification: bool
-    ignoreTls: bool
-    upsideDown: bool
-    packetSize: int
-    maxredirects: int
-    accepted_statuscodes: List[str]
-    dns_resolve_type: str
-    dns_resolve_server: str
-    docker_container: str
-    notificationIDList: Dict[str, bool]
-    tags: List[TagModel]
-    maintenance: bool
-    mqttTopic: str
-    mqttSuccessMessage: str
-    grpcEnableTls: bool
-    gamedigGivenPortOnly: bool
+    # Used, but optional
+    description: Optional[str]
+    # Used, but defaults to empty
+    tags: List[TagModel] = []
+    childrenIDs: List[int] = []
+
+    # Unused fields
+    pathName: Optional[str]
+    method: Optional[str]
+    maxretries: Optional[int]
+    weight: Optional[int]
+    forceInactive: Optional[bool]
+    type: Optional[str]
+    timeout: Optional[int]
+    interval: Optional[int]
+    retryInterval: Optional[int]
+    resendInterval: Optional[int]
+    invertKeyword: Optional[bool]
+    expiryNotification: Optional[bool]
+    ignoreTls: Optional[bool]
+    upsideDown: Optional[bool]
+    packetSize: Optional[int]
+    maxredirects: Optional[int]
+    accepted_statuscodes: Optional[List[str]]
+    dns_resolve_type: Optional[str]
+    dns_resolve_server: Optional[str]
+    docker_container: Optional[str]
+    notificationIDList: Optional[Dict[str, bool]]
+    maintenance: Optional[bool]
+    mqttTopic: Optional[str]
+    mqttSuccessMessage: Optional[str]
+    grpcEnableTls: Optional[bool]
+    gamedigGivenPortOnly: Optional[bool]
     httpBodyEncoding: Optional[str]
     jsonPath: Optional[str]
-    kafkaProducerBrokers: List[str]
-    kafkaProducerSsl: bool
-    kafkaProducerAllowAutoTopicCreation: bool
-    oauth_auth_method: str
-    mqttUsername: str
-    mqttPassword: str
-    kafkaProducerSaslOptions: Dict[str, str]
-    includeSensitiveData: bool
+    kafkaProducerBrokers: Optional[List[str]]
+    kafkaProducerSsl: Optional[bool]
+    kafkaProducerAllowAutoTopicCreation: Optional[bool]
+    oauth_auth_method: Optional[str]
+    mqttUsername: Optional[str]
+    mqttPassword: Optional[str]
+    kafkaProducerSaslOptions: Optional[Dict[str, str]]
+    includeSensitiveData: Optional[bool]
     parent: Optional[int]
     authMethod: Optional[str]
     body: Optional[str]
