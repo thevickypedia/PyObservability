@@ -1,6 +1,16 @@
 Release Notes
 =============
 
+v5.2.0 (12/26/2026)
+-------------------
+- [469f376](https://github.com/thevickypedia/PyObservability/commit/469f3760d099277ca07f17f9ddbea5178baf27c5) chore: Release ``v5.2.0``
+- [83a6e77](https://github.com/thevickypedia/PyObservability/commit/83a6e774a5c36da672693d25695ad76a22f91795) feat: Update ``KumaConfig`` to support any monitor type
+- [42a1aa9](https://github.com/thevickypedia/PyObservability/commit/42a1aa909c4815f7500cf0f8750ae427e6ef9a16) chore: Update .gitignore
+- [f38428e](https://github.com/thevickypedia/PyObservability/commit/f38428ebf158422d4f8e418cd4f2a91d17fb76d2) feat: Use the latest features from ``fastapi-ui-auth`` to improve session management
+- [b1b01c1](https://github.com/thevickypedia/PyObservability/commit/b1b01c1df7d2dfd8535f4e97f6b59c8ffdcddc9a) chore: Update dependencies
+- [3428dd9](https://github.com/thevickypedia/PyObservability/commit/3428dd9abf182c828835d9725abbba533130b0fa) feat: Support ``TCP Port`` monitor types
+- [1194a0a](https://github.com/thevickypedia/PyObservability/commit/1194a0a3953b20727cf3b186ea0cd83ac8a1bdbd) chore: Update release notes for v5.1.0
+
 v5.1.0 (10/05/2026)
 -------------------
 - [f3ddd74](https://github.com/thevickypedia/PyObservability/commit/f3ddd748d750131873a2e8e457d9c8b310c7e71c) chore: Release ``v5.1.0``
