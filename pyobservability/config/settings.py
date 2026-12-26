@@ -122,7 +122,7 @@ class KumaConfig(BaseModel):
     mqttSuccessMessage: str
     grpcEnableTls: bool
     gamedigGivenPortOnly: bool
-    httpBodyEncoding: str
+    httpBodyEncoding: Optional[str]
     jsonPath: Optional[str]
     kafkaProducerBrokers: List[str]
     kafkaProducerSsl: bool
