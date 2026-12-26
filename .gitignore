@@ -9,6 +9,7 @@ dist/
 build/
 PyObservability.egg-info/
 
+*.db
 *.log
 *.env
 *.json
