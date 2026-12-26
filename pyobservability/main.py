@@ -9,16 +9,18 @@ from typing import Dict
 
 import uiauth
 import uvicorn
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket
 from fastapi.routing import APIRoute, APIWebSocketRoute
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from pyobservability.auth import protect
 from pyobservability.config import enums, settings
 from pyobservability.github import GitHub
 from pyobservability.kuma import UptimeKumaClient, extract_monitors
 from pyobservability.monitor import Monitor
 from pyobservability.prometheus import metrics_endpoint
+from pyobservability.session_manager import init_session_manager
 from pyobservability.transport import GLOBAL_MONITORS, websocket_endpoint
 from pyobservability.version import __version__
 
@@ -178,13 +180,18 @@ def start(**kwargs) -> None:
         settings.env.timeout = 10_800
     settings.env.targets = [{k: str(v) for k, v in target.model_dump().items()} for target in settings.env.targets]
     settings.targets_by_url = {t["base_url"]: t for t in settings.env.targets}
+
+    # Initialize session manager with max_sessions from config
+    init_session_manager(settings.env.max_sessions)
+
     routes = list(gather_routes())
     if all((settings.env.username, settings.env.password)):
-        uiauth.protect(
+        protect(
             app=PyObservability,
             username=settings.env.username,
             password=settings.env.password,
             session_timeout=settings.env.timeout,
+            max_sessions=settings.env.max_sessions,
             custom_logger=LOGGER,
             routes=routes,
         )
