@@ -338,11 +338,19 @@
         }
         if (remaining > 0) {
             remaining--;
+        } else {
+            clearInterval(countdownInterval);
+            if (logoutEndpoint) {
+                logout();
+            } else {
+                alert("Your session has expired. The page will now refresh.");
+                window.location.reload();
+            }
         }
     }
 
     updateCountdown();
-    setInterval(updateCountdown, 1000);
+    const countdownInterval = setInterval(updateCountdown, 1000);
 </script>
 
 <script>
@@ -351,10 +359,11 @@
 </script>
 
 <script>
-    const logoutEndpoint = "{{ logout }}";
+    let logoutEndpoint = "{{ logout }}";
 
     if (!logoutEndpoint.startsWith('/')) {
         document.getElementById("logout").style.display = "none";
+        logoutEndpoint = undefined
     }
 
     function logout() {
